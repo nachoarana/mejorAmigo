@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEJOR AMIGO! 🎮</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <!-- PANTALLA 1: BIENVENIDA -->
+        <div id="welcome-screen" class="screen active">
+            <h1 class="game-title">MEJOR AMIGO!</h1>
+            <p class="subtitle">Quiz de Recuerdos Épicos</p>
+            <button class="btn btn-start" onclick="game.showPlayerSetup()">
+                ▶ EMPEZAR
+            </button>
+        </div>
+
+        <!-- PANTALLA 2: SETUP JUGADORES -->
+        <div id="player-setup-screen" class="screen">
+            <h2>INGRESÁ LOS JUGADORES</h2>
+            <p class="instruction">Entre 4 y 8 jugadores</p>
+            
+            <div id="player-inputs">
+                <input type="text" class="player-input" placeholder="Jugador 1" maxlength="12">
+                <input type="text" class="player-input" placeholder="Jugador 2" maxlength="12">
+                <input type="text" class="player-input" placeholder="Jugador 3" maxlength="12">
+                <input type="text" class="player-input" placeholder="Jugador 4" maxlength="12">
+            </div>
+            
+            <button class="btn btn-secondary" onclick="game.addPlayerInput()">
+                + Agregar Jugador
+            </button>
+            
+            <button class="btn btn-primary" onclick="game.startGame()">
+                CONTINUAR ▶
+            </button>
+        </div>
+
+        <!-- PANTALLA 3: ELEGIR CATEGORÍA -->
+        <div id="category-screen" class="screen">
+            <h2>ELEGÍ LA CATEGORÍA</h2>
+            
+            <div class="category-grid">
+                <button class="category-btn" onclick="game.selectCategory('Minas')" style="--cat-color: #ff0080">
+                    <span class="category-icon">💋</span>
+                    <span>MINAS</span>
+                </button>
+                <button class="category-btn" onclick="game.selectCategory('Salidas')" style="--cat-color: #00ffff">
+                    <span class="category-icon">🎉</span>
+                    <span>SALIDAS</span>
+                </button>
+                <button class="category-btn" onclick="game.selectCategory('Infancia')" style="--cat-color: #ffff00">
+                    <span class="category-icon">🎮</span>
+                    <span>INFANCIA</span>
+                </button>
+                <button class="category-btn" onclick="game.selectCategory('Otros')" style="--cat-color: #00ff88">
+                    <span class="category-icon">🎲</span>
+                    <span>OTROS</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 4: JUEGO -->
+        <div id="game-screen" class="screen">
+            <!-- Scoreboard -->
+            <div id="scoreboard" class="scoreboard"></div>
+
+            <!-- Turno actual -->
+            <div class="current-turn">
+                <p>TURNO DE:</p>
+                <h3 id="current-player-name">-</h3>
+            </div>
+
+            <!-- Pregunta -->
+            <div class="question-container">
+                <div class="question-number">Pregunta <span id="question-num">1</span></div>
+                <h3 id="question-text" class="question-text"></h3>
+            </div>
+
+            <!-- Opciones -->
+            <div id="answers-container" class="answers-container"></div>
+
+            <!-- Feedback -->
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <!-- PANTALLA 5: RESULTADO FINAL -->
+        <div id="results-screen" class="screen">
+            <h2>🏆 RESULTADO FINAL 🏆</h2>
+            
+            <div id="podium" class="podium"></div>
+
+            <button class="btn btn-primary" onclick="game.restart()">
+                🔄 JUGAR DE NUEVO
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
